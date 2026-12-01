@@ -18,6 +18,17 @@ Interaction: Upon login, a user is able to view analytics about the game, add to
 python 3 [inital file path]/junimos-guide/tracker/app.py
 - A link to server will appear. CMD + Click to open.
 
+The application needs a MySQL database. It defaults to a local `stardew` database
+with user `root` and an empty password. Set `MYSQL_HOST`, `MYSQL_PORT`,
+`MYSQL_USER`, `MYSQL_PASSWORD`, and `MYSQL_DATABASE` in the environment to use
+other connection details. On Vercel, configure these variables for production and
+redeploy; the database must be reachable from Vercel. Never commit credentials.
+
+The checked-in `tracker/database/schema.sql` is an older, incomplete schema and
+does not match the current application queries. Use the schema and data from a
+working installation when provisioning the hosted database; this file alone will
+not initialize the application successfully.
+
 Recording: 
     - at this YouTube link (too large for github): https://youtu.be/KxDGo6bjI9s
 

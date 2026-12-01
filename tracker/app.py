@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, session, g
 import mysql.connector
+import os
 
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
@@ -11,10 +12,11 @@ app.secret_key = "juicyfruit"
 # connecting database
 def get_db_connection():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",   
-        database="stardew"
+        host=os.environ.get("MYSQL_HOST", "localhost"),
+        port=int(os.environ.get("MYSQL_PORT", "3306")),
+        user=os.environ.get("MYSQL_USER", "root"),
+        password=os.environ.get("MYSQL_PASSWORD", ""),
+        database=os.environ.get("MYSQL_DATABASE", "stardew"),
     )
 
 # getting current user info
